@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether — Glassmorphic Productivity Dashboard</title>
+  <meta name="description"
+    content="A premium, highly interactive glassmorphic productivity dashboard featuring Pomodoro Timer, Task Manager, Web Audio soundscape, Notepad, and custom styling.">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Outfit for titles/numbers, Plus Jakarta Sans for body -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Ambient Glow Background Blobs -->
+  <div class="ambient-glow-container">
+    <div class="glow-blob blob-1" id="blob1"></div>
+    <div class="glow-blob blob-2" id="blob2"></div>
+    <div class="glow-blob blob-3" id="blob3"></div>
+    <div class="glow-blob blob-4" id="blob4"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- HEADER SECTION -->
+    <header class="app-header glass-card">
+      <div class="header-left">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-activity">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h1>Aether</h1>
+        </div>
+        <div class="greeting-area">
+          <h2 id="greeting-text">Hello, Flow-state</h2>
+          <p id="motivational-quote">Focus is a muscle, and you are building it.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Live Clock -->
+        <div class="clock-display">
+          <span id="clock-time">00:00:00</span>
+          <span id="clock-date">Sunday, June 7</span>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="header-stats">
+          <div class="header-stat">
+            <span class="stat-label">Tasks</span>
+            <span class="stat-value" id="stats-tasks-progress">0%</span>
+          </div>
+          <div class="header-stat">
+            <span class="stat-label">Focused</span>
+            <span class="stat-value" id="stats-focus-time">0m</span>
+          </div>
+        </div>
+
+        <!-- Global Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+          <svg id="sun-icon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moon-icon" class="theme-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="app-main">
+
+      <!-- COLUMN 1: Focus & Sounds -->
+      <section class="dashboard-col col-1">
+
+        <!-- WIDGET: Pomodoro Focus Timer -->
+        <article class="glass-card widget-pomodoro" id="widget-pomodoro">
+          <div class="widget-header">
+            <h3>Focus Timer</h3>
+            <span class="pomodoro-session-counter" id="pomodoro-sessions">Session #1</span>
+          </div>
+
+          <div class="pomodoro-display">
+            <!-- SVG Progress Ring -->
+            <svg class="progress-ring" width="220" height="220">
+              <circle class="progress-ring-track" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="transparent"
+                r="96" cx="110" cy="110" />
+              <circle id="progress-ring-fill" class="progress-ring-fill" stroke="var(--primary-glow)" stroke-width="8"
+                stroke-dasharray="603" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" r="96" cx="110"
+                cy="110" />
+            </svg>
+            <div class="timer-countdown">
+              <span id="timer-time">25:00</span>
+              <span id="timer-mode">Focus Time</span>
+            </div>
+          </div>
+
+          <div class="pomodoro-modes">
+            <button class="mode-btn active" data-mode="focus">Focus</button>
+            <button class="mode-btn" data-mode="short">Short Break</button>
+            <button class="mode-btn" data-mode="long">Long Break</button>
+          </div>
+
+          <div class="pomodoro-controls">
+            <button id="pomo-play-pause" class="main-pomo-btn" aria-label="Play or Pause">
+              <svg id="pomo-play-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <svg id="pomo-pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+            <button id="pomo-skip" class="secondary-pomo-btn" aria-label="Skip session">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+            <button id="pomo-reset" class="secondary-pomo-btn" aria-label="Reset timer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- WIDGET: Ambient Soundscape Generator -->
+        <article class="glass-card widget-sounds" id="widget-sounds">
+          <div class="widget-header">
+            <h3>Soundscape</h3>
+            <div class="audio-pulse-indicator" id="sound-active-glow"></div>
+          </div>
+
+          <div class="sound-channels">
+            <!-- Sound Channel 1: Rain -->
+            <div class="sound-channel" data-sound="rain">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="16" y1="13" x2="16" y2="21"></line>
+                    <line x1="8" y1="13" x2="8" y2="21"></line>
+                    <line x1="12" y1="15" x2="12" y2="23"></line>
+                    <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                  </svg>
+                </div>
+                <span class="channel-name">Summer Rain</span>
+              </div>
+              <div class="channel-controls">
+                <button class="channel-toggle-btn" aria-label="Toggle Rain">Mute</button>
+                <input type="range" class="channel-volume" min="0" max="1" step="0.01" value="0.5"
+                  aria-label="Rain volume">
+              </div>
+            </div>
+
+            <!-- Sound Channel 2: Ocean Waves -->
+            <div class="sound-channel" data-sound="ocean">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12a10 10 0 0 1 18-6c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1A10 10 0 0 1 2 12z"></path>
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                  </svg>
+                </div>
+                <span class="channel-name">Ocean Swell</span>
+              </div>
+              <div class="channel-controls">
+                <button class="channel-toggle-btn" aria-label="Toggle Ocean">Mute</button>
+                <input type="range" class="channel-volume" min="0" max="1" step="0.01" value="0.4"
+                  aria-label="Ocean volume">
+              </div>
+            </div>
+
+            <!-- Sound Channel 3: Cozy Static -->
+            <div class="sound-channel" data-sound="static">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                  </svg>
+                </div>
+                <span class="channel-name">Pink Noise</span>
+              </div>
+              <div class="channel-controls">
+                <button class="channel-toggle-btn" aria-label="Toggle Static">Mute</button>
+                <input type="range" class="channel-volume" min="0" max="1" step="0.01" value="0.3"
+                  aria-label="Static volume">
+              </div>
+            </div>
+          </div>
+
+          <div class="sound-master-controls">
+            <button id="sounds-play-all" class="text-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Play All</span>
+            </button>
+            <button id="sounds-stop-all" class="text-btn secondary">
+              <span>Stop Ambient</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- COLUMN 2: Task Board -->
+      <section class="dashboard-col col-2">
+
+        <!-- WIDGET: Tasks Flow Board -->
+        <article class="glass-card widget-tasks" id="widget-tasks">
+          <div class="widget-header">
+            <h3>Task Flow</h3>
+            <div class="task-stats-summary">
+              <span id="task-completed-count">0</span>/<span id="task-total-count">0</span> done
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="add-task-form" class="task-input-container">
+            <input type="text" id="task-input-field" placeholder="Add a new goal..." required maxlength="80">
+            <select id="task-priority-select" aria-label="Task priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button type="submit" class="add-task-btn" aria-label="Add task">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Task Filters -->
+          <div class="task-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="clear-completed-btn" id="clear-completed">Clear Done</button>
+          </div>
+
+          <!-- Task List Container -->
+          <div class="task-list-wrapper">
+            <ul id="task-list" class="task-list">
+              <!-- Dynamically populated tasks will appear here -->
+              <div class="empty-state-message" id="tasks-empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                  class="empty-icon">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p>No tasks. Set your mind, and make a plan.</p>
+              </div>
+            </ul>
+          </div>
+
+          <!-- Visual progress bar -->
+          <div class="tasks-progress-footer">
+            <div class="progress-bar-container">
+              <div id="tasks-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- COLUMN 3: Notes, Weather, Customizer -->
+      <section class="dashboard-col col-3">
+
+        <!-- WIDGET: Notepad -->
+        <article class="glass-card widget-notes" id="widget-notes">
+          <div class="widget-header">
+            <h3>Creative Notes</h3>
+            <div class="save-status-indicator" id="notes-save-status">
+              <span class="status-dot green"></span>
+              <span class="status-text">Saved</span>
+            </div>
+          </div>
+
+          <!-- Notepad Controls -->
+          <div class="notes-options">
+            <input type="text" id="notes-title" placeholder="Note Title" value="Flow Log">
+            <select id="notes-tag" aria-label="Note Category">
+              <option value="general">📁 General</option>
+              <option value="work">💼 Work</option>
+              <option value="personal">🌱 Personal</option>
+              <option value="ideas">💡 Ideas</option>
+            </select>
+          </div>
+
+          <div class="notes-textarea-container">
+            <textarea id="notes-body" placeholder="Start typing your thoughts here... Auto-saves to storage."
+              spellcheck="false"></textarea>
+          </div>
+
+          <!-- Notes search/history quick selector -->
+          <div class="notes-history-drawer">
+            <div class="history-header">
+              <span>Quick Note Switcher</span>
+              <button id="btn-new-note" class="small-text-btn">+ New</button>
+            </div>
+            <ul id="saved-notes-list" class="saved-notes-mini-list">
+              <!-- Dynamically populated lists -->
+            </ul>
+          </div>
+        </article>
+
+        <!-- WIDGET: Weather -->
+        <article class="glass-card widget-weather" id="widget-weather">
+          <div class="widget-header">
+            <h3>Aether Climate</h3>
+            <form id="weather-search-form" class="weather-search">
+              <input type="text" id="weather-city-input" placeholder="Search City..." aria-label="Search city weather">
+              <button type="submit" aria-label="Submit search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <div class="weather-body" id="weather-body-container">
+            <div class="weather-primary-info">
+              <div class="weather-current-temp">
+                <span id="weather-temp-val">24</span><span class="temp-deg">°C</span>
+              </div>
+              <div class="weather-visual-icon" id="weather-main-icon">
+                <!-- Rain/Sun/Cloud animated SVG will go here -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  class="weather-svg animated-float">
+                  <path d="M20 17.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                  <line x1="8" y1="20" x2="8" y2="22"></line>
+                  <line x1="12" y1="20" x2="12" y2="22"></line>
+                  <line x1="16" y1="20" x2="16" y2="22"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="weather-meta">
+              <div class="meta-item">
+                <span id="weather-city-name">San Francisco</span>
+                <span id="weather-desc">Light Drizzle</span>
+              </div>
+              <div class="meta-item align-right">
+                <span>Humidity: <span id="weather-humidity">82%</span></span>
+                <span>Wind: <span id="weather-wind">14 km/h</span></span>
+              </div>
+            </div>
+
+            <!-- 3-Day Forecast -->
+            <div class="weather-forecast" id="weather-forecast-list">
+              <div class="forecast-day">
+                <span class="day-name">Mon</span>
+                <span class="day-icon">⛅</span>
+                <span class="day-temp">22°C</span>
+              </div>
+              <div class="forecast-day">
+                <span class="day-name">Tue</span>
+                <span class="day-icon">🌧️</span>
+                <span class="day-temp">19°C</span>
+              </div>
+              <div class="forecast-day">
+                <span class="day-name">Wed</span>
+                <span class="day-icon">☀️</span>
+                <span class="day-temp">25°C</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- WIDGET: Workspace Theme Customizer -->
+        <article class="glass-card widget-customizer" id="widget-customizer">
+          <div class="widget-header">
+            <h3>Workspace Setup</h3>
+            <button id="btn-reset-customizer" class="small-text-btn">Reset</button>
+          </div>
+
+          <div class="customizer-options">
+
+            <!-- Background Select -->
+            <div class="customizer-row">
+              <label for="ambient-bg-select">Ambient Theme</label>
+              <select id="ambient-bg-select">
+                <option value="midnight">Midnight Cosmic (Indigo/Violet)</option>
+                <option value="aurora">Aurora Borealis (Emerald/Teal)</option>
+                <option value="sunset">Solstice Sunset (Crimson/Orange)</option>
+                <option value="frost">Arctic Frost (Silver/Blue)</option>
+                <option value="monochrome">Carbon Obsidian (Deep Gray/Black)</option>
+              </select>
+            </div>
+
+            <!-- Blur intensity -->
+            <div class="customizer-row">
+              <div class="range-labels">
+                <label for="customizer-blur">Glass Blur</label>
+                <span id="val-customizer-blur">25px</span>
+              </div>
+              <input type="range" id="customizer-blur" min="5" max="45" value="25" step="1">
+            </div>
+
+            <!-- Blob opacity/glow -->
+            <div class="customizer-row">
+              <div class="range-labels">
+                <label for="customizer-glow">Blob Opacity</label>
+                <span id="val-customizer-glow">40%</span>
+              </div>
+              <input type="range" id="customizer-glow" min="10" max="80" value="40" step="5">
+            </div>
+
+            <!-- Animation Toggle -->
+            <div class="customizer-row checkbox-row">
+              <label class="switch-container">
+                <input type="checkbox" id="customizer-animation-toggle" checked>
+                <span class="switch-slider"></span>
+              </label>
+              <span>Floating BG Motion</span>
+            </div>
+
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>© 2026 Aether Workspace. Made for ultimate flow states. Client-side storage active.</p>
+    </footer>
+
+  </div>
+
+  <!-- Audio element for Pomodoro finished bell (using a data URI base64 alert to avoid external file loading issues) -->
+  <audio id="timer-alert-audio"></audio>
+
+  <!-- Core JavaScript -->
+  <script src="app.js"></script>
+</body>
+
+</html>
